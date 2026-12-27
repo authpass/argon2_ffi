@@ -151,6 +151,10 @@ void main() {
     );
   });
 
+  test('refuses an unknown version', () {
+    expect(() => argon2.argon2(_args(version: 0x11)), throwsArgumentError);
+  });
+
   test('says nothing about the input', () {
     try {
       argon2.argon2(_args(password: 'my secret', salt: 'short'));

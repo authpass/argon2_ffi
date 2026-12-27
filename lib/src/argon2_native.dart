@@ -26,6 +26,9 @@ final class Argon2Native extends Argon2 {
   static const _ok = 0;
   static const _maxUint32 = 0xffffffff;
 
+  /// 1.0 and 1.3.
+  static const _versions = {0x10, 0x13};
+
   @override
   bool get isFfi => true;
 
@@ -40,10 +43,13 @@ final class Argon2Native extends Argon2 {
       args.iterations,
       args.parallelism,
       args.type,
-      args.version,
     ]) {
       // Dart would cut off the rest, and the hash would be a different one.
       RangeError.checkValueInInterval(value, 0, _maxUint32);
+    }
+    // The C code accepts any, and makes a hash nobody else would get.
+    if (!_versions.contains(args.version)) {
+      throw ArgumentError.value(args.version, 'version', 'is unknown');
     }
     return using((arena) {
       final password = _Secret(arena, args.key.length);

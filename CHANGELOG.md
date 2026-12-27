@@ -4,8 +4,9 @@
   has nothing to do with the password, for example without enough memory.
 * Use `Argon2Native` instead of `Argon2FfiFlutter`. `argon2Async` works in an
   isolate of its own.
-* Use the version from the arguments, and support Argon2id. Before, the version
-  was ignored.
+* Use the version from the arguments, refuse an unknown one, and support
+  Argon2id. Before, the version was ignored.
+* Export only the functions of Argon2, not its internal ones.
 * Overwrite the password and the hash in native memory after use.
 * Build with a hook instead of a Flutter plugin for each platform.
 * Update the C code of Argon2.
