@@ -16,7 +16,6 @@ Future<void> main(List<String> args) => build(args, (input, output) async {
       'src/argon2/blake2/blake2b.c',
       'src/argon2/core.c',
       'src/argon2/encoding.c',
-      'src/argon2/genkat.c',
       'src/argon2/ref.c',
       'src/argon2/thread.c',
     ],
