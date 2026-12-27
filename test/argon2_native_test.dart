@@ -144,6 +144,11 @@ void main() {
     const tooLarge = 0x100000000 + 256;
     expect(() => argon2.argon2(_args(memory: tooLarge)), throwsRangeError);
     expect(() => argon2.argon2(_args(iterations: -1)), throwsRangeError);
+    // Cut off, this would be Argon2i.
+    expect(
+      () => argon2.argon2(_args(type: 0x100000000 + _i)),
+      throwsRangeError,
+    );
   });
 
   test('says nothing about the input', () {

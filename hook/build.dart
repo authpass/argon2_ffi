@@ -7,6 +7,8 @@ Future<void> main(List<String> args) => build(args, (input, output) async {
   if (!input.config.buildCodeAssets) {
     return;
   }
+  // Windows exports only what `argon2.h` marks anyway.
+  final hidesInternals = input.config.code.targetOS != OS.windows;
   await CBuilder.library(
     name: 'argon2_ffi',
     assetName: 'src/bindings.dart',
@@ -19,6 +21,14 @@ Future<void> main(List<String> args) => build(args, (input, output) async {
       'src/argon2/ref.c',
       'src/argon2/thread.c',
     ],
+    // Argon2 has functions like `initialize` and `blake2b`. Exported, another
+    // library of the program with the same names could be called instead.
+    flags: [
+      if (hidesInternals) ...['-fvisibility=hidden'],
+    ],
+    defines: {
+      if (hidesInternals) ...{'A2_VISCTL': '1'},
+    },
     libraries: [
       // Part of the C library since glibc 2.34.
       if (input.config.code.targetOS == OS.linux) ...['pthread'],

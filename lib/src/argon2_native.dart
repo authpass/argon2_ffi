@@ -39,16 +39,20 @@ final class Argon2Native extends Argon2 {
       args.memory,
       args.iterations,
       args.parallelism,
+      args.type,
       args.version,
     ]) {
       // Dart would cut off the rest, and the hash would be a different one.
       RangeError.checkValueInInterval(value, 0, _maxUint32);
     }
     return using((arena) {
-      final password = _Secret(arena, args.key.length)..write(args.key);
-      final salt = _Secret(arena, args.salt.length)..write(args.salt);
+      final password = _Secret(arena, args.key.length);
+      final salt = _Secret(arena, args.salt.length);
       final hash = _Secret(arena, args.length);
+      // Inside, so that the password is wiped whatever fails after this.
       try {
+        password.write(args.key);
+        salt.write(args.salt);
         final code = argon2Hash(
           args.iterations,
           args.memory,
